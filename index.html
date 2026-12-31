@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bords, les réglages du Mac au bord du trackpad</title>
+<meta name="description" content="Une petite app pour MacBook : glisse un doigt le long d’un bord du trackpad pour régler le volume, la luminosité ou l’éclairage du clavier.">
+<link rel="icon" href="icone.png">
+<style>
+:root {
+  --alu: #d3d7dc; --pad: #e4e7ea; --paper: #f6f7f8; --ink: #1c2230; --soft: #4a5263;
+  --blue: #1d55cc; --edge: #8bbcfa; --key: #23262d;
+  --light: .25;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--alu); color: var(--ink); font: 500 1.0625rem/1.6 "Avenir Next", Avenir, system-ui, sans-serif; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -.025em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -.015em; }
+h3 { font-size: 1.125rem; line-height: 1.35; }
+
+.brand { display: flex; align-items: center; gap: 8px; padding-top: 20px; font-size: 1.25rem; font-weight: 700; }
+.brand img { width: 48px; height: 48px; }
+.hero { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
+.lead { margin: 20px 0 28px; font-size: 1.1875rem; line-height: 1.5; }
+.button { display: inline-block; padding: 14px 24px; border-radius: 12px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: #1645ab; }
+.note { margin-top: 16px; font-size: .9375rem; line-height: 1.5; color: #3b4353; }
+
+/* The keyboard row and trackpad of a MacBook: the edges really work. */
+.keys { display: grid; grid-template-columns: repeat(3, 1fr) 1.25fr 5.4fr 1.25fr 1fr; gap: 6px; margin-bottom: 26px; }
+.keys span { height: 46px; border-radius: 7px; background: var(--key); display: grid; place-items: center; font-size: 1rem;
+  color: rgb(255 255 255 / calc(.28 + var(--light) * .72)); text-shadow: 0 0 calc(var(--light) * 12px) rgb(255 255 255 / var(--light));
+  box-shadow: 0 0 calc(var(--light) * 14px) rgb(255 255 255 / var(--light)); }
+.pad { position: relative; aspect-ratio: 8 / 5; border-radius: 20px; overflow: hidden; background: var(--pad); box-shadow: inset 0 0 0 1px #aab1ba; user-select: none; -webkit-user-select: none;
+  --side: max(6%, 32px); --end: max(8%, 32px); }
+.edge { position: absolute; background: var(--edge); touch-action: none; cursor: grab; }
+.edge:active { cursor: grabbing; }
+.edge:focus-visible, .corner:focus-visible { outline-offset: -4px; z-index: 3; }
+.left, .right { top: 0; bottom: 0; width: var(--side); }
+.top, .bottom { left: 0; right: 0; height: var(--end); }
+.left { left: 0; } .right { right: 0; } .top { top: 0; } .bottom { bottom: 0; }
+.corner { position: absolute; z-index: 2; width: max(10%, 44px); height: max(12%, 44px); border: 0; padding: 0; background: var(--edge); color: var(--ink); display: grid; place-items: center; cursor: pointer; touch-action: none; -webkit-touch-callout: none; }
+.corner:active { background: #5f9ff2; }
+.corner svg { width: 18px; height: 18px; pointer-events: none; }
+.mute { top: 0; right: 0; border-bottom-left-radius: 10px; }
+.prev { bottom: 0; left: 0; border-top-right-radius: 10px; }
+.next { bottom: 0; right: 0; border-top-left-radius: 10px; }
+.name { position: absolute; font-size: .9375rem; font-weight: 600; pointer-events: none; }
+.n-left { left: calc(var(--side) + 14px); top: 50%; translate: 0 -50%; }
+.n-right { right: calc(var(--side) + 14px); top: 50%; translate: 0 -50%; }
+.n-top { top: calc(var(--end) + 10px); left: 50%; translate: -50%; white-space: nowrap; }
+.n-bottom { bottom: calc(var(--end) + 10px); left: 50%; translate: -50%; }
+.hud { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; min-width: 168px; padding: 12px 16px; border-radius: 14px; background: var(--key); color: #fff; text-align: center; font-size: .9375rem; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.hud.on { opacity: 1; }
+.hud i { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: linear-gradient(#fff 0 0) 0 / calc(var(--level) * 100%) 100% no-repeat #5a606c; }
+.hud.plain i { display: none; }
+.dim { position: fixed; inset: 0; z-index: 9; background: #000; opacity: 0; pointer-events: none; }
+
+main { background: var(--paper); }
+section { padding: 72px 0; }
+section + section { border-top: 1px solid #d9dde2; }
+section p { max-width: 64ch; }
+p + p { margin-top: 14px; }
+.gestures { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; margin: 32px 0 36px; }
+.gestures dt { font-weight: 700; }
+.gestures dd { margin: 2px 0 0; color: var(--soft); }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.options h2 { margin-bottom: 18px; }
+.options img { width: 100%; height: auto; border-radius: 14px; border: 1px solid #c9ced5; }
+.steps { list-style: none; padding: 0; margin: 36px 0 32px; counter-reset: s; display: grid; gap: 30px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; }
+.steps li::before { content: counter(s); font-size: 2.25rem; line-height: 1; font-weight: 700; color: var(--blue); }
+.steps p { margin-top: 4px; }
+.why { padding: 22px 26px; border-left: 4px solid var(--blue); background: #e6edf9; max-width: 72ch; }
+.why h3 { margin-bottom: 6px; }
+.know { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 30px; }
+.know p { margin-top: 6px; }
+footer.wrap { padding-top: 40px; padding-bottom: 56px; }
+@media (max-width: 860px) {
+  .hero, .options, .gestures, .know { grid-template-columns: 1fr; }
+  .hero { gap: 40px; padding-top: 24px; padding-bottom: 48px; }
+  section { padding: 52px 0; }
+  .gestures { gap: 20px; }
+  .steps li { grid-template-columns: 40px 1fr; }
+}
+@media (max-width: 480px) { .keys { gap: 4px; } .keys span { height: 36px; font-size: .8125rem; } .name { font-size: .8125rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hud { transition: none; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><img src="icone.png" alt="">Bords</div>
+  <div class="hero">
+    <div>
+      <h1>Règle ton Mac en glissant un doigt au bord du trackpad</h1>
+      <p class="lead">Le volume est à droite, la luminosité à gauche. Bords est une petite app pour MacBook, et elle t’évite de chercher la bonne touche en haut du clavier.</p>
+      <a class="button" href="Bords.zip" download>Télécharger Bords</a>
+      <p class="note">Version de test, fournie sans garantie. Fichier zip d’environ 500 Ko, pour les MacBook à puce Apple sous macOS 13 ou plus récent. macOS bloque l’app à la première ouverture : <a href="#installer">le guide</a> explique quoi faire.</p>
+    </div>
+    <div>
+      <div class="keys" aria-hidden="true"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span></span><span>⌘</span><span>⌥</span></div>
+      <div class="pad" role="group" aria-label="Démonstration du trackpad">
+        <div class="edge top" data-set="light" role="slider" tabindex="0" aria-label="Clavier" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"></div>
+        <div class="edge bottom" data-set="tracks"></div>
+        <div class="edge left" data-set="screen" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Luminosité" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+        <div class="edge right" data-set="volume" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+        <button class="corner mute" aria-label="Couper ou rétablir le son"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 7h4l5-4v14l-5-4H2z"/><path d="m13.5 7.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="corner prev" aria-label="Morceau précédent"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 3h3v14H3zM17 3v14L6.5 10z"/></svg></button>
+        <button class="corner next" aria-label="Morceau suivant"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14 3h3v14h-3zM3 3v14l10.5-7z"/></svg></button>
+        <span class="name n-left" aria-hidden="true">Luminosité</span><span class="name n-right" aria-hidden="true">Volume</span>
+        <span class="name n-top" aria-hidden="true">Clavier</span><span class="name n-bottom" aria-hidden="true">Morceaux</span>
+        <div class="hud plain" role="status"><span></span><i></i></div>
+      </div>
+      <p class="note">Tu peux l’essayer ici, en maintenant le clic. Le bord gauche assombrit vraiment la page et celui du haut allume les touches. Le volume, lui, ne fait que semblant.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Les gestes</h2>
+      <dl class="gestures">
+        <div><dt>Bord droit, le volume</dt><dd>Monte le doigt pour augmenter le son, descends-le pour le baisser.</dd></div>
+        <div><dt>Bord gauche, la luminosité</dt><dd>Même geste, pour l’écran du MacBook.</dd></div>
+        <div><dt>Bord haut, l’éclairage du clavier</dt><dd>Il augmente quand tu glisses vers la droite.</dd></div>
+        <div><dt>Bord bas, les morceaux</dt><dd>Un glissement vers la droite passe au suivant. Vers la gauche, tu reviens en arrière.</dd></div>
+        <div><dt>Coin en haut à droite, le son coupé</dt><dd>Garde le doigt immobile une demi-seconde. Recommence pour remettre le son.</dd></div>
+        <div><dt>Coins du bas, les morceaux aussi</dt><dd>Une demi-seconde à gauche pour le précédent, à droite pour le suivant.</dd></div>
+      </dl>
+      <p>Le geste se fait à un seul doigt et part toujours du bord. Pendant ce temps le pointeur ne bouge pas. Si tu poses un deuxième doigt, ou si tu t’éloignes vers le milieu, le trackpad redevient normal. Pour régler plus finement, garde Maj et Option enfoncées.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap options">
+      <div>
+        <h2>Si un bord ne te plaît pas, change-le</h2>
+        <p>Clique sur l’icône de Bords en haut de l’écran, puis sur « Réglages… ». Chaque bord a son menu, et tu peux aussi en désactiver un.</p>
+        <p>Une fonction n’est pas active au départ : « Dans le morceau ». Elle avance ou recule dans la chanson ou la vidéo en cours, et met en pause si tu gardes le doigt au milieu du bord.</p>
+        <p>Si Bords se déclenche quand tu ne veux pas, commence par réduire la largeur des bords.</p>
+      </div>
+      <img src="reglages.png" width="1136" height="1298" alt="Fenêtre de réglages de Bords : un menu sur chaque bord du trackpad, puis la sensibilité, la largeur des bords et trois cases à cocher.">
+    </div>
+  </section>
+
+  <section id="installer">
+    <div class="wrap">
+      <h2>Installer Bords</h2>
+      <ol class="steps">
+        <li><div><h3>Télécharge le fichier</h3><p><a href="Bords.zip" download>Bords.zip</a> arrive dans tes téléchargements. S’il ne s’est pas décompressé tout seul, double-clique dessus.</p></div></li>
+        <li><div><h3>Glisse Bords dans le dossier Applications</h3><p>Fais-le avant de l’ouvrir, sinon l’ouverture au démarrage du Mac risque de ne pas marcher.</p></div></li>
+        <li><div><h3>Ouvre Bords une première fois</h3><p>macOS affiche un avertissement et refuse. Ferme le message sans mettre l’app à la corbeille.</p></div></li>
+        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Va dans le menu Apple, Réglages Système, « Confidentialité et sécurité ». Descends jusqu’à Sécurité, clique sur « Ouvrir quand même », puis entre le mot de passe de ta session. Le bouton disparaît au bout d’une heure environ. Dans ce cas, rouvre Bords pour le faire revenir.</p></div></li>
+        <li><div><h3>Essaie le bord droit</h3><p>La fenêtre de réglages s’ouvre et l’icône de Bords apparaît en haut de l’écran. Si tu veux garder l’app, coche « Ouvrir Bords au démarrage du Mac ».</p></div></li>
+      </ol>
+      <div class="why">
+        <h3>Pourquoi macOS bloque l’app</h3>
+        <p>Apple n’a pas vérifié Bords. Il faut pour ça un compte développeur à 99 $ par an, et je n’en ai pas. Apple déconseille d’ouvrir une app dans ce cas, alors ne le fais que si tu me fais confiance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Avant de te lancer</h2>
+      <div class="know">
+        <div><h3>Testé sur un seul Mac</h3><p>Le mien, un MacBook Air M2 sous macOS 26.5. Les autres MacBook à puce Apple devraient convenir, mais je n’ai pas pu vérifier. Sur un Mac Intel, l’app ne s’ouvrira pas.</p></div>
+        <div><h3>Seulement le trackpad intégré</h3><p>Un Magic Trackpad ne marchera pas. La luminosité ne change que sur l’écran du MacBook, pas sur un écran branché.</p></div>
+        <div><h3>Une mise à jour de macOS peut tout casser</h3><p>Pour lire le trackpad et régler la luminosité, Bords passe par des fonctions qu’Apple ne documente pas et peut modifier sans prévenir.</p></div>
+        <div><h3>Rien ne sort de ton Mac</h3><p>Bords n’envoie rien sur Internet et ne demande pas d’autorisation d’accès. L’app lit la position des doigts, sans pouvoir bloquer tes clics ni ton clavier.</p></div>
+        <div><h3>Pour la désinstaller</h3><p>Décoche l’ouverture au démarrage, choisis « Quitter » dans le menu de Bords, puis mets l’app à la corbeille.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="button" href="Bords.zip" download>Télécharger Bords</a></footer>
+<div class="dim"></div>
+
+<script>
+const pad = document.querySelector('.pad'), hud = document.querySelector('.hud'), dim = document.querySelector('.dim')
+const level = { volume: .5, screen: 1, light: .25 }
+const swipe = .15, holdTime = 500  // same values as the app
+let hideHud, muted = false
+
+function show(text, value) {
+  hud.firstElementChild.textContent = text
+  hud.classList.toggle('plain', value === undefined)
+  hud.style.setProperty('--level', value ?? 0)
+  hud.classList.add('on')
+  clearTimeout(hideHud)
+  hideHud = setTimeout(() => hud.classList.remove('on'), 1000)
+}
+function change(edge, delta) {
+  const name = edge.dataset.set
+  const value = level[name] = Math.min(1, Math.max(0, level[name] + delta))
+  edge.setAttribute('aria-valuenow', Math.round(value * 100))
+  if (name === 'screen') dim.style.opacity = (1 - value) * .65  // never fully dark: the page must stay usable
+  if (name === 'light') document.documentElement.style.setProperty('--light', value)
+  if (name === 'volume') muted = false
+  show(edge.getAttribute('aria-label'), value)
+}
+const skip = next => show(next ? 'Morceau suivant' : 'Morceau précédent')
+
+for (const edge of document.querySelectorAll('.edge')) {
+  const vertical = edge.matches('.left, .right'), tracks = edge.dataset.set === 'tracks'
+  const place = e => vertical ? -e.clientY / pad.clientHeight : e.clientX / pad.clientWidth
+  let last = null
+  edge.onpointerdown = e => { edge.setPointerCapture(e.pointerId); last = place(e) }
+  edge.onpointermove = e => {
+    if (last === null) return
+    const delta = place(e) - last
+    if (!tracks) { last += delta; change(edge, delta * 1.25) }
+    else if (Math.abs(delta) >= swipe) { last = null; skip(delta > 0) }
+  }
+  edge.onlostpointercapture = () => { last = null }
+  if (!tracks) edge.onkeydown = e => {
+    const step = { ArrowUp: .05, ArrowRight: .05, ArrowDown: -.05, ArrowLeft: -.05 }[e.key]
+    if (step) { e.preventDefault(); change(edge, step) }
+  }
+}
+function corner(selector, act) {
+  const button = document.querySelector(selector)
+  let timer
+  button.onpointerdown = () => { timer = setTimeout(act, holdTime) }
+  button.onpointerup = button.onpointerleave = button.onpointercancel = () => clearTimeout(timer)
+  button.oncontextmenu = e => e.preventDefault()
+  button.onclick = e => { if (e.detail === 0) act() }  // keyboard and screen readers: no need to hold
+}
+corner('.mute', () => { muted = !muted; show(muted ? 'Son coupé' : 'Son rétabli') })
+corner('.prev', () => skip(false))
+corner('.next', () => skip(true))
+</script>
+</body>
+</html>
