@@ -133,6 +133,7 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
         <div><dt>Coin en haut à droite, le son coupé</dt><dd>Garde le doigt immobile une demi-seconde. Recommence pour remettre le son.</dd></div>
         <div><dt>Coins du bas, les morceaux aussi</dt><dd>Une demi-seconde à gauche pour le précédent, à droite pour le suivant.</dd></div>
       </dl>
+      <p>Sur YouTube, hors playlist, revenir en arrière relance la vidéo depuis le début. Passer à la suite t’amène à la fin, et YouTube lance la vidéo suivante après son compte à rebours d’environ 7 secondes. Il faut que la lecture automatique soit activée dans son lecteur.</p>
       <p>Le geste se fait à un seul doigt et part toujours du bord. Pendant ce temps le pointeur ne bouge pas. Si tu poses un deuxième doigt, ou si tu t’éloignes vers le milieu, le trackpad redevient normal. Pour régler plus finement, garde Maj et Option enfoncées.</p>
     </div>
   </section>
@@ -143,6 +144,7 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
         <h2>Si un bord ne te plaît pas, change-le</h2>
         <p>Clique sur l’icône de Bords en haut de l’écran, puis sur « Réglages… ». Chaque bord a son menu, et tu peux aussi en désactiver un.</p>
         <p>Une fonction n’est pas active au départ : « Dans le morceau ». Elle avance ou recule dans la chanson ou la vidéo en cours, et met en pause si tu gardes le doigt au milieu du bord.</p>
+        <p>Une vidéo dans le navigateur suit ton doigt en direct. Spotify attend que tu le lèves, et la première fois macOS te demande si Bords peut contrôler Spotify. Si tu refuses, seul ce déplacement ne marchera pas.</p>
         <p>Si Bords se déclenche quand tu ne veux pas, commence par réduire la largeur des bords.</p>
       </div>
       <img src="reglages.png" width="1136" height="1298" alt="Fenêtre de réglages de Bords : un menu sur chaque bord du trackpad, puis la sensibilité, la largeur des bords et trois cases à cocher.">
@@ -173,7 +175,7 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
         <div><h3>Testé sur un seul Mac</h3><p>Le mien, un MacBook Air M2 sous macOS 26.5. Les autres MacBook à puce Apple devraient convenir, mais je n’ai pas pu vérifier. Sur un Mac Intel, l’app ne s’ouvrira pas.</p></div>
         <div><h3>Seulement le trackpad intégré</h3><p>Un Magic Trackpad ne marchera pas. La luminosité ne change que sur l’écran du MacBook, pas sur un écran branché.</p></div>
         <div><h3>Une mise à jour de macOS peut tout casser</h3><p>Pour lire le trackpad et régler la luminosité, Bords passe par des fonctions qu’Apple ne documente pas et peut modifier sans prévenir.</p></div>
-        <div><h3>Rien ne sort de ton Mac</h3><p>Bords n’envoie rien sur Internet et ne demande pas d’autorisation d’accès. L’app lit la position des doigts, sans pouvoir bloquer tes clics ni ton clavier.</p></div>
+        <div><h3>Rien ne sort de ton Mac</h3><p>Bords n’envoie rien sur Internet. La seule autorisation que l’app peut te demander, c’est de contrôler Spotify, pour avancer ou reculer dans un morceau. Bords lit la position des doigts, sans pouvoir bloquer tes clics ni ton clavier.</p></div>
         <div><h3>Pour la désinstaller</h3><p>Décoche l’ouverture au démarrage, choisis « Quitter » dans le menu de Bords, puis mets l’app à la corbeille.</p></div>
       </div>
     </div>
@@ -205,7 +207,7 @@ function change(edge, delta) {
   if (name === 'volume') muted = false
   show(edge.getAttribute('aria-label'), value)
 }
-const skip = next => show(next ? 'Morceau suivant' : 'Morceau précédent')
+const skip = next => show(next ? 'Suivant' : 'Précédent ou depuis le début')
 
 for (const edge of document.querySelectorAll('.edge')) {
   const vertical = edge.matches('.left, .right'), tracks = edge.dataset.set === 'tracks'
