@@ -76,6 +76,9 @@ p + p { margin-top: 14px; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; }
 .steps li::before { content: counter(s); font-size: 2.25rem; line-height: 1; font-weight: 700; color: var(--blue); }
 .steps p { margin-top: 4px; }
+.steps img { display: block; height: auto; margin-top: 16px; }
+.steps img[src^="blocage"] { width: min(100%, 300px); }
+.steps img[src^="autoriser"] { width: min(100%, 560px); border-radius: 12px; }
 .why { padding: 22px 26px; border-left: 4px solid var(--blue); background: #e6edf9; max-width: 72ch; }
 .why h3 { margin-bottom: 6px; }
 .know { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 30px; }
@@ -157,8 +160,8 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
       <ol class="steps">
         <li><div><h3>Télécharge le fichier</h3><p><a href="Bords.zip" download>Bords.zip</a> arrive dans tes téléchargements. S’il ne s’est pas décompressé tout seul, double-clique dessus.</p></div></li>
         <li><div><h3>Glisse Bords dans le dossier Applications</h3><p>Fais-le avant de l’ouvrir, sinon l’ouverture au démarrage du Mac risque de ne pas marcher.</p></div></li>
-        <li><div><h3>Ouvre Bords une première fois</h3><p>macOS affiche un avertissement et refuse. Ferme le message sans mettre l’app à la corbeille.</p></div></li>
-        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Va dans le menu Apple, Réglages Système, « Confidentialité et sécurité ». Descends jusqu’à Sécurité, clique sur « Ouvrir quand même », puis entre le mot de passe de ta session. Le bouton disparaît au bout d’une heure environ. Dans ce cas, rouvre Bords pour le faire revenir.</p></div></li>
+        <li><div><h3>Ouvre Bords une première fois</h3><p>macOS refuse et affiche ce message. Clique sur « Terminé », surtout pas sur « Placer dans la corbeille ». Mon Mac est en anglais, donc sur les images tu verras « Done » et « Move to Bin ».</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais : “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."></div></li>
+        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Va dans le menu Apple, Réglages Système, « Confidentialité et sécurité » (« Privacy &amp; Security » en anglais). Descends jusqu’à Sécurité. À côté de Bords, clique sur « Ouvrir quand même », ou « Open Anyway », puis entre le mot de passe de ta session. Le bouton disparaît au bout d’une heure environ. Dans ce cas, rouvre Bords pour le faire revenir.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais : “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."></div></li>
         <li><div><h3>Essaie le bord droit</h3><p>La fenêtre de réglages s’ouvre et l’icône de Bords apparaît en haut de l’écran. Si tu veux garder l’app, coche « Ouvrir Bords au démarrage du Mac ».</p></div></li>
       </ol>
       <div class="why">
