@@ -79,7 +79,7 @@ p + p { margin-top: 14px; }
 .steps img { display: block; height: auto; margin-top: 16px; }
 .steps img[src^="blocage"] { width: min(100%, 300px); }
 .steps img[src^="autoriser"] { width: min(100%, 560px); border-radius: 12px; }
-.why { padding: 22px 26px; border-left: 4px solid var(--blue); background: #e6edf9; max-width: 72ch; }
+.why { padding: 24px; border-radius: 14px; background: #e6edf9; max-width: 72ch; }
 .why h3 { margin-bottom: 6px; }
 .know { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 30px; }
 .know p { margin-top: 6px; }
@@ -100,10 +100,10 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
   <div class="brand"><img src="icone.png" alt="">Bords</div>
   <div class="hero">
     <div>
-      <h1>Règle ton Mac en glissant un doigt au bord du trackpad</h1>
-      <p class="lead">Le volume est à droite, la luminosité à gauche. Bords est une petite app pour MacBook, et elle t’évite de chercher la bonne touche en haut du clavier.</p>
+      <h1>Règle ton Mac au bord du trackpad</h1>
+      <p class="lead">Volume à droite, luminosité à gauche. Il suffit de glisser un doigt.</p>
       <a class="button" href="Bords.zip" download>Télécharger Bords</a>
-      <p class="note">Version de test, fournie sans garantie. Fichier zip d’environ 500 Ko, pour les MacBook à puce Apple sous macOS 13 ou plus récent. macOS bloque l’app à la première ouverture : <a href="#installer">le guide</a> explique quoi faire.</p>
+      <p class="note">Version de test, sans garantie. MacBook à puce Apple, macOS 13 ou plus récent, 500 Ko. macOS bloque la première ouverture : <a href="#installer">suis le guide</a>.</p>
     </div>
     <div>
       <div class="keys" aria-hidden="true"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span></span><span>⌘</span><span>⌥</span></div>
@@ -119,7 +119,7 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
         <span class="name n-top" aria-hidden="true">Clavier</span><span class="name n-bottom" aria-hidden="true">Morceaux</span>
         <div class="hud plain" role="status"><span></span><i></i></div>
       </div>
-      <p class="note">Tu peux l’essayer ici, en maintenant le clic. Le bord gauche assombrit vraiment la page et celui du haut allume les touches. Le volume, lui, ne fait que semblant.</p>
+      <p class="note">Essaie ici en maintenant le clic. Le volume, lui, fait semblant.</p>
     </div>
   </div>
 </header>
@@ -129,15 +129,15 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
     <div class="wrap">
       <h2>Les gestes</h2>
       <dl class="gestures">
-        <div><dt>Bord droit, le volume</dt><dd>Monte le doigt pour augmenter le son, descends-le pour le baisser.</dd></div>
-        <div><dt>Bord gauche, la luminosité</dt><dd>Même geste, pour l’écran du MacBook.</dd></div>
-        <div><dt>Bord haut, l’éclairage du clavier</dt><dd>Il augmente quand tu glisses vers la droite.</dd></div>
-        <div><dt>Bord bas, les morceaux</dt><dd>Un glissement vers la droite passe au suivant. Vers la gauche, tu reviens en arrière.</dd></div>
-        <div><dt>Coin en haut à droite, le son coupé</dt><dd>Garde le doigt immobile une demi-seconde. Recommence pour remettre le son.</dd></div>
-        <div><dt>Coins du bas, les morceaux aussi</dt><dd>Une demi-seconde à gauche pour le précédent, à droite pour le suivant.</dd></div>
+        <div><dt>Bord droit</dt><dd>Volume : monte ou descends le doigt.</dd></div>
+        <div><dt>Bord gauche</dt><dd>Luminosité de l’écran, même geste.</dd></div>
+        <div><dt>Bord haut</dt><dd>Éclairage du clavier, plus fort vers la droite.</dd></div>
+        <div><dt>Bord bas</dt><dd>Morceau suivant à droite, précédent à gauche.</dd></div>
+        <div><dt>Coin en haut à droite</dt><dd>Garde le doigt une demi-seconde pour couper ou remettre le son.</dd></div>
+        <div><dt>Coins du bas</dt><dd>Une demi-seconde aussi : précédent à gauche, suivant à droite.</dd></div>
       </dl>
-      <p>Sur YouTube, hors playlist, revenir en arrière relance la vidéo depuis le début. Passer à la suite t’amène à la fin, et YouTube lance la vidéo suivante après son compte à rebours d’environ 7 secondes. Il faut que la lecture automatique soit activée dans son lecteur.</p>
-      <p>Le geste se fait à un seul doigt et part toujours du bord. Pendant ce temps le pointeur ne bouge pas. Si tu poses un deuxième doigt, ou si tu t’éloignes vers le milieu, le trackpad redevient normal. Pour régler plus finement, garde Maj et Option enfoncées.</p>
+      <p>Un seul doigt, en partant du bord. Pour un réglage plus fin, garde Maj et Option enfoncées.</p>
+      <p>Sur YouTube, hors playlist, « précédent » relance la vidéo. « Suivant » va à la fin, puis la lecture automatique prend le relais après environ 7 secondes.</p>
     </div>
   </section>
 
@@ -145,10 +145,9 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
     <div class="wrap options">
       <div>
         <h2>Si un bord ne te plaît pas, change-le</h2>
-        <p>Clique sur l’icône de Bords en haut de l’écran, puis sur « Réglages… ». Chaque bord a son menu, et tu peux aussi en désactiver un.</p>
-        <p>Une fonction n’est pas active au départ : « Dans le morceau ». Elle avance ou recule dans la chanson ou la vidéo en cours, et met en pause si tu gardes le doigt au milieu du bord.</p>
-        <p>Une vidéo dans le navigateur suit ton doigt en direct. Spotify attend que tu le lèves, et la première fois macOS te demande si Bords peut contrôler Spotify. Si tu refuses, seul ce déplacement ne marchera pas.</p>
-        <p>Si Bords se déclenche quand tu ne veux pas, commence par réduire la largeur des bords.</p>
+        <p>Icône de Bords en haut de l’écran, puis « Réglages… ». Chaque bord a son menu et peut être désactivé.</p>
+        <p>À essayer : « Dans le morceau », pour avancer ou reculer dans une chanson ou une vidéo. Garde le doigt au milieu du bord pour mettre en pause. Avec Spotify, macOS te demandera ton accord.</p>
+        <p>Bords se déclenche par erreur ? Réduis la largeur des bords.</p>
       </div>
       <img src="reglages.png" width="1136" height="1298" alt="Fenêtre de réglages de Bords : un menu sur chaque bord du trackpad, puis la sensibilité, la largeur des bords et trois cases à cocher.">
     </div>
@@ -158,15 +157,15 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
     <div class="wrap">
       <h2>Installer Bords</h2>
       <ol class="steps">
-        <li><div><h3>Télécharge le fichier</h3><p><a href="Bords.zip" download>Bords.zip</a> arrive dans tes téléchargements. S’il ne s’est pas décompressé tout seul, double-clique dessus.</p></div></li>
-        <li><div><h3>Glisse Bords dans le dossier Applications</h3><p>Fais-le avant de l’ouvrir, sinon l’ouverture au démarrage du Mac risque de ne pas marcher.</p></div></li>
-        <li><div><h3>Ouvre Bords une première fois</h3><p>macOS refuse et affiche ce message. Clique sur « Terminé », surtout pas sur « Placer dans la corbeille ». Mon Mac est en anglais, donc sur les images tu verras « Done » et « Move to Bin ».</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais : “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."></div></li>
-        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Va dans le menu Apple, Réglages Système, « Confidentialité et sécurité » (« Privacy &amp; Security » en anglais). Descends jusqu’à Sécurité. À côté de Bords, clique sur « Ouvrir quand même », ou « Open Anyway », puis entre le mot de passe de ta session. Le bouton disparaît au bout d’une heure environ. Dans ce cas, rouvre Bords pour le faire revenir.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais : “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."></div></li>
-        <li><div><h3>Essaie le bord droit</h3><p>La fenêtre de réglages s’ouvre et l’icône de Bords apparaît en haut de l’écran. Si tu veux garder l’app, coche « Ouvrir Bords au démarrage du Mac ».</p></div></li>
+        <li><div><h3>Télécharge le fichier</h3><p><a href="Bords.zip" download>Bords.zip</a>, à double-cliquer s’il ne s’ouvre pas tout seul.</p></div></li>
+        <li><div><h3>Glisse Bords dans le dossier Applications</h3><p>Avant de l’ouvrir, sinon le lancement au démarrage risque de ne pas marcher.</p></div></li>
+        <li><div><h3>Ouvre Bords une première fois</h3><p>macOS refuse. Clique sur « Terminé » (« Done »), surtout pas sur la corbeille.</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais : “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."></div></li>
+        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Réglages Système, « Confidentialité et sécurité », tout en bas : « Ouvrir quand même » (« Open Anyway »), puis ton mot de passe. Bouton disparu ? Rouvre Bords.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais : “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."></div></li>
+        <li><div><h3>Essaie le bord droit</h3><p>Pour garder l’app, coche « Ouvrir Bords au démarrage du Mac ».</p></div></li>
       </ol>
       <div class="why">
         <h3>Pourquoi macOS bloque l’app</h3>
-        <p>Apple n’a pas vérifié Bords. Il faut pour ça un compte développeur à 99 $ par an, et je n’en ai pas. Apple déconseille d’ouvrir une app dans ce cas, alors ne le fais que si tu me fais confiance.</p>
+        <p>Apple ne l’a pas vérifiée : il faut un compte développeur à 99 $ par an, et je n’en ai pas. Apple déconseille d’ouvrir ce genre d’app, alors ne le fais que si tu me fais confiance.</p>
       </div>
     </div>
   </section>
@@ -175,11 +174,11 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
     <div class="wrap">
       <h2>Avant de te lancer</h2>
       <div class="know">
-        <div><h3>Testé sur un seul Mac</h3><p>Le mien, un MacBook Air M2 sous macOS 26.5. Les autres MacBook à puce Apple devraient convenir, mais je n’ai pas pu vérifier. Sur un Mac Intel, l’app ne s’ouvrira pas.</p></div>
-        <div><h3>Seulement le trackpad intégré</h3><p>Un Magic Trackpad ne marchera pas. La luminosité ne change que sur l’écran du MacBook, pas sur un écran branché.</p></div>
-        <div><h3>Une mise à jour de macOS peut tout casser</h3><p>Pour lire le trackpad et régler la luminosité, Bords passe par des fonctions qu’Apple ne documente pas et peut modifier sans prévenir.</p></div>
-        <div><h3>Rien ne sort de ton Mac</h3><p>Bords n’envoie rien sur Internet. La seule autorisation que l’app peut te demander, c’est de contrôler Spotify, pour avancer ou reculer dans un morceau. Bords lit la position des doigts, sans pouvoir bloquer tes clics ni ton clavier.</p></div>
-        <div><h3>Pour la désinstaller</h3><p>Décoche l’ouverture au démarrage, choisis « Quitter » dans le menu de Bords, puis mets l’app à la corbeille.</p></div>
+        <div><h3>Testé sur un seul Mac</h3><p>Mon MacBook Air M2, sous macOS 26.5. Ne marche pas sur un Mac Intel.</p></div>
+        <div><h3>Seulement le trackpad intégré</h3><p>Ni Magic Trackpad, ni luminosité d’un écran branché.</p></div>
+        <div><h3>Une mise à jour de macOS peut tout casser</h3><p>Bords utilise des fonctions qu’Apple ne documente pas.</p></div>
+        <div><h3>Rien ne sort de ton Mac</h3><p>Bords lit la position de tes doigts et n’envoie rien sur Internet.</p></div>
+        <div><h3>Pour la désinstaller</h3><p>Décoche l’ouverture au démarrage, quitte Bords, puis mets l’app à la corbeille.</p></div>
       </div>
     </div>
   </section>
